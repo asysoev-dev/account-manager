@@ -1,12 +1,29 @@
 <script setup lang="ts">
+  import { ref } from 'vue';
+
   import InputField from '@/components/ui/InputField.vue';
+  import type { Account } from '@/types/account.types';
+
+  interface Props {
+    account: Account;
+  }
+
+  const props = defineProps<Props>();
+
+  const labelInput = ref(props.account.label);
+  const login = ref(props.account.login);
+  const password = ref(props.account.password ?? '');
 </script>
 
 <template>
   <div class="border rounded-lg p-4 bg-white shadow-sm hover:shadow-md transition-shadow">
     <div class="grid grid-cols-12 gap-4 items-end">
       <div class="col-span-3">
-        <InputField hello="а111ц" />
+        <InputField
+          label="Метка"
+          :model-value="labelInput"
+          placeholder="XXX; YYYY; MMMMMMMM"
+        />
       </div>
 
       <div class="col-span-2">
@@ -20,11 +37,15 @@
       </div>
 
       <div class="col-span-3">
-        <InputField />
+        <InputField label="Логин" :model-value="login" />
       </div>
 
       <div class="col-span-3">
-        <InputField />
+        <InputField
+          label="Пароль"
+          type="password"
+          :model-value="password"
+        />
       </div>
 
       <div class="col-span-1 flex justify-end">
