@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import AccountItem from './AccountItem.vue'
+  import AccountItem from './AccountItem.vue';
 </script>
 
 <template>

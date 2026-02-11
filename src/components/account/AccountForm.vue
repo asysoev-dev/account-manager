@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import AccountList from './AccountList.vue'
+  import AccountList from './AccountList.vue';
 </script>
 
 <template>
@@ -29,7 +29,7 @@ import AccountList from './AccountList.vue'
       </button>
     </div>
 
-    <div class="p-3 text-sm text-blue-700">
+    <div class="bg-blue-50 border border-blue-200 rounded-md p-3 text-sm text-blue-700">
       Для указания нескольких меток для одной пары логин/пароль используйте разделитель ;
     </div>
 

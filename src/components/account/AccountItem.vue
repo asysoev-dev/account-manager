@@ -6,7 +6,7 @@
   <div class="border rounded-lg p-4 bg-white shadow-sm hover:shadow-md transition-shadow">
     <div class="grid grid-cols-12 gap-4 items-end">
       <div class="col-span-3">
-        <InputField />
+        <InputField hello="а111ц" />
       </div>
 
       <div class="col-span-2">
