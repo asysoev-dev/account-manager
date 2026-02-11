@@ -2,6 +2,7 @@
   import { ref } from 'vue';
 
   import InputField from '@/components/ui/InputField.vue';
+  import { useAccountStore } from '@/stores/accountStore';
   import type { Account } from '@/types/account.types';
 
   interface Props {
@@ -9,21 +10,22 @@
   }
 
   const props = defineProps<Props>();
+  const store = useAccountStore();
 
   const labelInput = ref(props.account.label);
   const login = ref(props.account.login);
   const password = ref(props.account.password ?? '');
+
+  const onDelete = () => {
+    store.deleteAccount(props.account.id);
+  };
 </script>
 
 <template>
   <div class="border rounded-lg p-4 bg-white shadow-sm hover:shadow-md transition-shadow">
     <div class="grid grid-cols-12 gap-4 items-end">
       <div class="col-span-3">
-        <InputField
-          label="Метка"
-          :model-value="labelInput"
-          placeholder="XXX; YYYY; MMMMMMMM"
-        />
+        <InputField label="Метка" :model-value="labelInput" placeholder="XXX; YYYY; MMMMMMMM" />
       </div>
 
       <div class="col-span-2">
@@ -41,16 +43,12 @@
       </div>
 
       <div class="col-span-3">
-        <InputField
-          label="Пароль"
-          type="password"
-          :model-value="password"
-        />
+        <InputField label="Пароль" type="password" :model-value="password" />
       </div>
 
       <div class="col-span-1 flex justify-end">
         <button
-          @click="() => {}"
+          @click="onDelete"
           class="px-3 py-2 text-red-600 hover:text-red-800 hover:bg-red-50 rounded-md transition-colors"
           title="Удалить запись"
         >

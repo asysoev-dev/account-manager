@@ -1,5 +1,13 @@
 <script setup lang="ts">
+  import { useAccountStore } from '@/stores/accountStore';
+
   import AccountList from './AccountList.vue';
+
+  const store = useAccountStore();
+
+  const addAccount = () => {
+    store.addEmptyAccount();
+  };
 </script>
 
 <template>
@@ -8,7 +16,7 @@
       <h2 class="text-xl font-semibold text-gray-800">Учетные записи</h2>
 
       <button
-        @click="() => {}"
+        @click="addAccount"
         class="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md shadow-sm transition-colors"
       >
         <svg
