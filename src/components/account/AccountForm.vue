@@ -1,4 +1,6 @@
 <script setup lang="ts">
+  import Button from 'primevue/button';
+
   import { useAccountStore } from '@/stores/accountStore';
 
   import AccountList from './AccountList.vue';
@@ -12,32 +14,19 @@
 
 <template>
   <div class="space-y-6">
-    <div class="flex justify-between items-center">
-      <h2 class="text-xl font-semibold text-gray-800">Учетные записи</h2>
+    <div class="grid grid-cols-12 gap-4 items-center">
+      <h2 class="col-span-12 lg:col-span-9 text-xl font-semibold text-gray-800">Учетные записи</h2>
 
-      <button
+      <Button
+        class="col-span-12 lg:col-span-3 flex items-center gap-2 px-4 py-2 text-white font-medium rounded-md shadow-sm transition-colors !border-transparent"
+        label="Добавить запись"
+        icon="pi pi-plus"
+        severity="primary"
         @click="addAccount"
-        class="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md shadow-sm transition-colors"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          class="h-5 w-5"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M12 4v16m8-8H4"
-          />
-        </svg>
-        Добавить запись
-      </button>
+      />
     </div>
 
-    <div class="bg-blue-50 border border-blue-200 rounded-md p-3 text-sm text-blue-700">
+    <div class="bg-green-50 border border-green-200 rounded-md p-3 text-sm text-green-700">
       Для указания нескольких меток для одной пары логин/пароль используйте разделитель ;
     </div>
 
