@@ -1,5 +1,14 @@
 <script setup lang="ts">
+  import { onMounted } from 'vue';
+
   import AccountForm from '@/components/account/AccountForm.vue';
+
+  import { useAccountStore } from './stores/accountStore';
+  const accountStore = useAccountStore();
+
+  onMounted(() => {
+    accountStore.loadAccounts();
+  });
 </script>
 
 <template>

@@ -4,14 +4,28 @@ import { ref, watch } from 'vue';
 import type { Account } from '@/types/account.types';
 import { parseLabels } from '@/utils/parsers';
 
+const STORAGE_KEY = 'account-manager-data';
+
 export const useAccountStore = defineStore('accounts', () => {
   const accounts = ref<Account[]>([]);
+
+  function loadAccounts() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        accounts.value = JSON.parse(saved);
+      } catch (e) {
+        console.error('Ошибка сохранения учетной записи', e);
+        accounts.value = [];
+      }
+    }
+  }
 
   function addEmptyAccount() {
     const newAccount: Account = {
       id: crypto.randomUUID(),
       label: null,
-      type: 'LOCAL',
+      type: 'LDAP',
       login: '',
       password: null
     };
@@ -37,9 +51,17 @@ export const useAccountStore = defineStore('accounts', () => {
     }
   }
 
+  watch(
+    accounts,
+    (newAccounts) => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(newAccounts));
+    },
+    { deep: true }
+  );
 
   return {
     accounts,
+    loadAccounts,
     addEmptyAccount,
     updateAccount,
     deleteAccount,

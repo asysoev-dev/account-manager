@@ -7,7 +7,7 @@
   import { useValidation } from '@/composables/useValidation';
   import { useAccountStore } from '@/stores/accountStore';
   import type { Account, AccountType } from '@/types/account.types';
-  import { parseLabels, stringifyLabels, validateLabelInput } from '@/utils/parsers';
+  import { parseLabels, stringifyLabels } from '@/utils/parsers';
 
   interface Props {
     account: Account;
@@ -39,7 +39,7 @@
       if (passwordError) errors.password = passwordError;
     }
 
-    const labelError = validateLabelInput(labelInput.value);
+    const labelError = validation.validateLabel(labelInput.value);
     if (labelError) errors.label = labelError;
 
     validation.errors.value = errors;
@@ -106,7 +106,9 @@
         />
       </div>
 
-      <div :class="['col-span-12', { 'lg:col-span-6': !showPassword, 'lg:col-span-3': showPassword }]">
+      <div
+        :class="['col-span-12', { 'lg:col-span-6': !showPassword, 'lg:col-span-3': showPassword }]"
+      >
         <InputField
           label="Логин"
           :model-value="login"

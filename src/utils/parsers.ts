@@ -21,13 +21,3 @@ export function stringifyLabels(labels: LabelItem[] | null): string {
   if (!labels || labels.length === 0) return '';
   return labels.map((item) => item.text).join('; ');
 }
-
-/**
- * Валидация длины метки (макс 50 символов)
- */
-export function validateLabelInput(valie: string): string | null {
-  if (valie.length > 50) {
-    return 'Максимум 50 символов';
-  }
-  return null;
-}
