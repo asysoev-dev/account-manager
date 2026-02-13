@@ -1,54 +1,44 @@
-# account-manager
+# Управление учетными записями
 
-This template should help get you started developing with Vue 3 in Vite.
+Тестовое задание для SaaSoft
 
-## Recommended IDE Setup
+Реализована форма управления учетными записями с валидацией, автосохранением и адаптивным интерфейсом.
+Проект выполнен строго по техническому заданию.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+В рамках тестового задания реализован минимально необходимый функционал. При дополнительном времени стоило бы:
 
-## Recommended Browser Setup
+Покрыть тестами store. Добавить тесты на компоненты и E2E.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+Можно подключить pinia-plugin-persistedstate для сохранения состояния.
 
-## Type Support for `.vue` Imports in TS
+Использовать VeeValidate для валидации.
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+Использовать модальный диалог уточнения действия для удаления записи.
 
-## Customize configuration
+## Стек
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+- Vue 3 Composition API
+- TypeScript
+- Pinia
+- PrimeVue v4
+- Tailwind v3
+- Vitest
 
-## Project Setup
+## Установка и запуск
 
-```sh
+```bash
+# 1. Клонировать репозиторий
+git clone https://github.com/asysoev-dev/account-manager.git
+cd account-manager
+
+# 2. Установить зависимости
 npm install
-```
 
-### Compile and Hot-Reload for Development
-
-```sh
+# 3. Запустить dev-сервер
 npm run dev
-```
 
-### Type-Check, Compile and Minify for Production
+# 4. Запустить тесты
+npm run test
 
-```sh
+# 5. Собрать проект
 npm run build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-npm run test:unit
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
