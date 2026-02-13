@@ -1,5 +1,7 @@
 import { computed, ref } from 'vue';
 
+import type { AccountType } from '@/types/account.types';
+
 interface ValidationErrors {
   login?: string;
   password?: string;
@@ -20,7 +22,11 @@ export function useValidation() {
     return null;
   };
 
-  const validatePassword = (value: string | null): string | null => {
+  const validatePassword = (value: string | null, type: AccountType): string | null => {
+    if (type === 'LDAP') {
+      return null;
+    }
+
     if (!value || !value.trim()) {
       return 'Пароль обязателен для заполнения';
     }

@@ -35,7 +35,7 @@
     if (loginError) errors.login = loginError;
 
     if (type.value === 'LOCAL') {
-      const passwordError = validation.validatePassword(password.value);
+      const passwordError = validation.validatePassword(password.value, type.value);
       if (passwordError) errors.password = passwordError;
     }
 
